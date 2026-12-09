@@ -311,6 +311,15 @@ public class ConcreteSyntax {
 		return b;
 	}
 
+	private boolean isInteger(String s) {
+		try {
+			Integer.parseInt(s);
+			return true;
+		} catch (NumberFormatException e) {
+			return false;
+		}
+	}
+
 	private boolean isEofToken(Token t) {
 		return t == null || (t.getType().equals("Other") && t.getValue().isEmpty());
 	}
