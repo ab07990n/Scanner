@@ -133,15 +133,6 @@ public class ConcreteSyntax {
 		return s;
 	}
 
-	private Block statements() {
-		// Block --> '{' Statements '}'
-		Block b = new Block();
-		while (!token.getValue().equals("}")) {
-			b.blockmembers.addElement(statement());
-		}
-		return b;
-	}
-
 	private Assignment assignment() {
 		// Assignment --> Identifier = Expression ;
 		Assignment a = new Assignment();
@@ -323,3 +314,5 @@ public class ConcreteSyntax {
 	private boolean isEofToken(Token t) {
 		return t == null || (t.getType().equals("Other") && t.getValue().isEmpty());
 	}
+
+}
